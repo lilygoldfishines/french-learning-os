@@ -246,6 +246,8 @@ describe('batch lines for expressions and grammar', async () => {
     });
     expect(parseGrammarLine('[c1] la mise en relief | | emphasis', 'B1')).toMatchObject({ name: 'la mise en relief', cefr: 'C1', structure: undefined, explanationEn: 'emphasis' });
     expect(parseGrammarLine('le gérondif', 'A2')).toMatchObject({ name: 'le gérondif', cefr: 'A2', correctExamples: [] });
+    expect(parseGrammarLine('conditionnel présent表假设 | si + imparfait, conditionnel présent | 与现实相反的假设 | La pression écraserait un sous-marin. | B1–B2', 'C1'))
+      .toMatchObject({ cefr: 'B1', correctExamples: ['La pression écraserait un sous-marin.'] });
   });
   it('vocab: with "|" a Chinese ； no longer splits the line', () => {
     expect(parseBatchLine('la scène | scene | 场景；舞台', 'noun')).toMatchObject({ defZh: '场景；舞台' });

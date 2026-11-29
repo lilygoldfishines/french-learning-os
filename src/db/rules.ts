@@ -191,7 +191,7 @@ export function parseGrammarLine(line: string, defaultCefr: Cefr): {
 } {
   let cefr = defaultCefr;
   const fields = splitFields(line).filter((f) => {
-    const m = f.match(/^\[?\s*([ABC][12])\s*\]?$/i);
+    const m = f.match(/^\[?\s*([ABC][12])\s*(?:[-–—~/～]\s*[ABC][12]\s*)?\]?$/i); // "B1–B2" → the lower level
     if (m) cefr = m[1].toUpperCase() as Cefr;
     return !m;
   });
